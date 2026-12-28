@@ -1,0 +1,10 @@
+{
+  "home-router": {
+    "passwordHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "hostnames": ["home.example.com", "vpn.example.com"]
+  },
+  "office-gateway": {
+    "passwordHash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "hostnames": ["office.example.net"]
+  }
+}

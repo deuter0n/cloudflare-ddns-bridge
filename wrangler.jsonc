@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cloudflare-ddns-bridge",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Keep variables edited in the dashboard, such as DEVICES, when deploying.
+  "keep_vars": true,
+  // Set the variable RATE_LIMIT to change the limit, not the numbers here.
+  // This is the capacity that each request uses a share of. It must match
+  // CAPACITY in src/ratelimit.ts. Workers in one account that use the same
+  // namespace_id share their counts.
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "20531",
+      "simple": { "limit": 60000, "period": 60 }
+    }
+  ],
+  // Save the Worker's own short messages, but not an entry for every request,
+  // which would fill the history with bot scans. Saved messages include the
+  // request URL, so set "enabled" to false if a router sends its password in
+  // the URL. See "Logs" in README.md.
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "invocation_logs": false
+    }
+  }
+}
