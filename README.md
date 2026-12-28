@@ -31,9 +31,11 @@ In the token editor, both are under **DNS & Zones**: tick **Read** for **Zone**,
 
 Include only the zones you need. Do not restrict the token by client IP address, because requests come from Cloudflare rather than your router.
 
-### 3. Deploy
+### 3. Download and deploy
 
 ```bash
+git clone https://github.com/deuter0n/cloudflare-ddns-bridge.git
+cd cloudflare-ddns-bridge
 npm install
 npx wrangler login
 npx wrangler deploy
