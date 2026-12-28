@@ -1,6 +1,6 @@
 # cloudflare-ddns-bridge
 
-A small Cloudflare Worker that lets routers with only DynDNS support, such as TP-Link Omada gateways, update DNS records hosted on Cloudflare.
+A small Cloudflare Worker that lets routers with only DynDNS support, such as TP-Link Omada and UniFi gateways, update DNS records hosted on Cloudflare.
 
 ```
 router --(DynDNS request over HTTPS)--> Worker --(Cloudflare API)--> DNS record
@@ -99,9 +99,25 @@ https://[USERNAME]:[PASSWORD]@cloudflare-ddns-bridge.<your-subdomain>.workers.de
 | Password | The generated password, not its hash |
 | Domain name | `home.example.com` |
 
+**UniFi:** open **Settings → Internet**, select the WAN, and add a Dynamic DNS entry with these values. Tested on a UDM Pro:
+
+| UniFi field | Value |
+|---|---|
+| Service | `custom` |
+| Hostname | `home.example.com` |
+| Username | The device name, such as `home-router` |
+| Password | The generated password, not its hash |
+| Server | See below |
+
+```text
+cloudflare-ddns-bridge.<your-subdomain>.workers.dev/nic/update?hostname=%h&myip=%i
+```
+
+Leave out `https://`, because UniFi adds it. Keep `%h` and `%i` as they are, because UniFi fills them in.
+
 **Other routers:** use the Worker's address as the server, `/nic/update` as the path, and the same login.
 
-Always use `https://`. The Worker refuses `http://`, but by then the router has already sent its password unencrypted. If that happens, replace the password.
+Always use HTTPS. The Worker refuses `http://`, but by then the router has already sent its password unencrypted. If that happens, replace the password.
 
 ### 7. Use your own domain (optional)
 
