@@ -115,6 +115,11 @@ cloudflare-ddns-bridge.<your-subdomain>.workers.dev/nic/update?hostname=%h&myip=
 
 Leave out `https://`, because UniFi adds it. Keep `%h` and `%i` as they are, because UniFi fills them in.
 
+Newer UniFi versions can also update Cloudflare directly. This Worker is still useful if you want:
+
+- one log of updates from all your routers, including why an update failed
+- no Cloudflare API token stored on the router, and each router limited to its own hostnames
+
 **Other routers:** use the Worker's address as the server, `/nic/update` as the path, and the same login.
 
 Always use HTTPS. The Worker refuses `http://`, but by then the router has already sent its password unencrypted. If that happens, replace the password.
