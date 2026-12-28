@@ -16,14 +16,14 @@
       "simple": { "limit": 60000, "period": 60 }
     }
   ],
-  // Save the Worker's own short messages, but not an entry for every request,
-  // which would fill the history with bot scans. Saved messages include the
-  // request URL, so set "enabled" to false if a router sends its password in
-  // the URL. See "Logs" in README.md.
+  // Save the Worker's own short messages and an entry for every request, which
+  // shows routers that use a wrong path or plain HTTP. Both include the request
+  // URL, so set "enabled" to false if a router sends its password in the URL.
+  // See "Logs" in README.md.
   "observability": {
     "enabled": true,
     "logs": {
-      "invocation_logs": false
+      "invocation_logs": true
     }
   }
 }

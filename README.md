@@ -162,7 +162,7 @@ The settings are in `wrangler.jsonc`. Change them there, because a deployment ca
 | Setting | Default | Effect |
 |---|---|---|
 | `observability.enabled` | `true` | Saves log history, including request URLs. Set to `false` if a router sends its login in the URL |
-| `observability.logs.invocation_logs` | `false` | Also saves an entry for every request, including a wrong path or plain HTTP. Useful when a new router does not seem to connect, but bots scanning your address will appear too |
+| `observability.logs.invocation_logs` | `true` | Also saves an entry for every request, including a wrong path or plain HTTP, which helps when a new router does not seem to connect. Bots scanning your address will appear too. Set to `false` to keep only the short messages |
 
 Live logs always show full request details, including the URL.
 
